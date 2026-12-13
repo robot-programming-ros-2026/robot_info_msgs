@@ -17,3 +17,11 @@ This package mirrors the custom ROS 1 interfaces from `robotinfo_msgs` so that `
 - Luis Ros
 - Leandro Bernal
 - Nicolás Hernández
+
+## Build
+
+```bash
+source /opt/ros/foxy/setup.bash
+cd ~/ros2_ws
+colcon build --packages-select robotinfo_msgs
+source ~/ros2_ws/install/setup.bash
