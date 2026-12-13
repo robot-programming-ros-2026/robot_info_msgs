@@ -25,3 +25,23 @@ source /opt/ros/foxy/setup.bash
 cd ~/ros2_ws
 colcon build --packages-select robotinfo_msgs
 source ~/ros2_ws/install/setup.bash
+
+```
+
+## ros1_bridge EXTRA
+
+For the optional EXTRA, `ros1_bridge` was compiled from source after building the ROS 1 and ROS 2 versions of `robotinfo_msgs`.
+
+The custom mappings can be checked with:
+
+```bash
+ros2 run ros1_bridge dynamic_bridge --print-pairs | grep -i robotinfo
+```
+
+The bridge successfully maps:
+
+- `GameUserMsg`
+- `GetUserScore`
+- `SetGameDifficulty`
+
+A ROS 1 `/user_information` message was successfully received in ROS 2 through the custom bridge.
